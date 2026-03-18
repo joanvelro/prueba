@@ -1,0 +1,99 @@
+[project]
+name = "roche-cobas-routing-solver"
+version = "0.0.1"
+description = "Roche Cobas Routing Solver"
+readme = "README.md"
+authors = [
+    { name = "Jose Angel Velasco", email = "jose-angel.velasco-rodriguez@capgemini.com" },
+    { name = "Yasmina Gonzalez Fossaty", email = "yasmina.gonzalez-fossaty@capgemini.com" }
+]
+
+license = { text = "Private" }
+
+requires-python = ">=3.11,<3.12"
+
+# Equivalente a [tool.poetry.dependencies]
+dependencies = [
+    "Pyomo>=6.6",
+    "numpy>=2.0.2",
+    "pandas>=2.1",
+    "ipykernel>=6.4.1",
+    "xlsxwriter>=3.0.1",
+    "openpyxl>=3.0.9",
+    "plotly>=5.13.0",
+    "kaleido==0.2.1",
+    "networkx>=3.2.1",
+    "distinctipy>=1.3.4",
+    "highspy>=1.8.0",
+    "ortools>=9.15.675",
+    "pulp>=3.3.0",
+    "imageio>=2.28.0",
+    "pydantic>=2.12.5",
+    "unidecode>=1.4.0",
+    "pyinstaller>=6.19.0",
+    "streamlit>=1.55.0",
+    "matplotlib>=3.10.8",
+]
+
+# Equivalente a [tool.poetry.group.test.dependencies]
+[project.optional-dependencies]
+test = [
+    "flake8>=6.0.0",
+    "mccabe>=0.7.0",
+    "vulture>=2.7",
+    "mypy>=0.991",
+    "pytest>=7.2.1",
+    "coverage>=7.0.5",
+    "pytest-cov>=4.0.0",
+    "twine>=5.1.1"
+]
+
+doc = [
+    "matplotlib>=3.8.0",
+    "nbconvert>=6.5.4",
+    "mkdocs>=1.4.2",
+    "pyngrok>=3.0.7",
+    "streamlit>=1.27.2",
+    "notebook==6.4.12",
+    "lxml_html_clean>=0.3.1"
+]
+
+
+[[tool.uv.index]]
+name = "pypy"
+url = "https://pypi.org/simple"
+default = true
+
+# Equivalente a la definición de paquetes poetry
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools]
+include-package-data = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+#requires = ["setuptools>=61.0"]
+#build-backend = "setuptools.build_meta"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cobas"]
+
+[tool.uv.extra-build-dependencies]
+cobas-routing= ["editables"]
+
+
+
+
+
+# Configuración mypy preservada
+[tool.mypy]
+pretty = true
+show_error_codes = true
+explicit_package_bases = true
+namespace_packages = true
+warn_redundant_casts = true
+install_types = true
+non_interactive = true
+ignore_missing_imports = true

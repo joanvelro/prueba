@@ -1,0 +1,267 @@
+/* -------------- COLOR SCHEMA -------------- */
+[data-md-color-scheme="schedeus-light"] {
+
+  /*  colors */
+  --c-orange-60:       #ff8200;
+  --c-orange-70:       #ff6200;
+  --c-turquoise-20:    #b0e1e7;
+  --c-turquoise-60:    #00adc3;
+  --c-turquoise-80:    #016a7f;
+  --c-turquoise-100:   #00404d;
+  --c-yellow-60:       #ffb81c;
+  --c-blue-100:        #041e42;
+  --c-white:           #fff;
+  --c-grey-10:         #f8f8f8;
+  --c-grey-20:         #f2f2f2;
+  --c-grey-30:         #ddd;
+  --c-grey-50:         #aaa;
+  --c-grey-60:         #757575;
+  --c-grey-70:         #464646;
+
+  /* Default color shades */
+  --md-default-fg-color:               var(--c-grey-70);
+  --md-default-fg-color--light:        var(--c-grey-70);
+  --md-default-fg-color--lighter:      var(--c-grey-60);
+  --md-default-fg-color--lightest:     var(--c-grey-30);
+  --md-default-bg-color:               var(--c-white);
+  --md-default-bg-color--light:        hsla(#{hex2hsl(var(--c-white))}, 0.7);
+  --md-default-bg-color--lighter:      hsla(#{hex2hsl(var(--c-white))}, 0.3);
+  --md-default-bg-color--lightest:     hsla(#{hex2hsl(var(--c-white))}, 0.12);
+
+  /* Primary color shades */
+  --md-primary-fg-color:               var(--c-grey-70);
+  --md-primary-fg-color--light:        var(--c-grey-60);
+  --md-primary-fg-color--dark:         var(--c-grey-50);
+  --md-primary-bg-color:               var(--c-grey-70);
+  --md-primary-bg-color--light:        var(--c-grey-60);
+
+  /* Accent color shades */
+  --md-accent-fg-color:                var(--c-grey-70);
+  --md-accent-fg-color--transparent:   var(--c-grey-30);
+  --md-accent-bg-color:                hsla(0, 0%, 100%, 1);
+  --md-accent-bg-color--light:         hsla(0, 0%, 100%, 0.7);
+
+  /* Code color shades */
+  --md-code-fg-color:                  hsla(200, 18%, 26%, 1);
+  --md-code-bg-color:                  hsla(0, 0%, 96%, 1);
+
+  /* Code highlighting color shades */
+  --md-code-hl-color:                  hsla(#{hex2hsl($clr-yellow-a200)}, 0.5);
+  --md-code-hl-number-color:           hsla(0, 67%, 50%, 1);
+  --md-code-hl-special-color:          hsla(340, 83%, 47%, 1);
+  --md-code-hl-function-color:         hsla(291, 45%, 50%, 1);
+  --md-code-hl-constant-color:         hsla(250, 63%, 60%, 1);
+  --md-code-hl-keyword-color:          hsla(219, 54%, 51%, 1);
+  --md-code-hl-string-color:           hsla(150, 63%, 30%, 1);
+  --md-code-hl-name-color:             var(--md-code-fg-color);
+  --md-code-hl-operator-color:         var(--md-default-fg-color--light);
+  --md-code-hl-punctuation-color:      var(--md-default-fg-color--light);
+  --md-code-hl-comment-color:          var(--md-default-fg-color--light);
+  --md-code-hl-generic-color:          var(--md-default-fg-color--light);
+  --md-code-hl-variable-color:         var(--md-default-fg-color--light);
+
+  /* Typeset color shades */
+  --md-typeset-color:                  var(--md-default-fg-color);
+
+  /* Typeset `a` color shades */
+  --md-typeset-a-color:                var(--c-turquoise-80);
+
+  /* Typeset `mark` color shades */
+  --md-typeset-mark-color:             hsla(#{hex2hsl($clr-yellow-a200)}, 0.5);
+
+  /* Typeset `del` and `ins` color shades */
+  --md-typeset-del-color:              hsla(6, 90%, 60%, 0.15);
+  --md-typeset-ins-color:              hsla(150, 90%, 44%, 0.15);
+
+  /* Typeset `kbd` color shades */
+  --md-typeset-kbd-color:              hsla(0, 0%, 98%, 1);
+  --md-typeset-kbd-accent-color:       hsla(0, 100%, 100%, 1);
+  --md-typeset-kbd-border-color:       hsla(0, 0%, 72%, 1);
+
+  /* Typeset `table` color shades */
+  --md-typeset-table-color:            hsla(0, 0%, 0%, 0.12);
+
+  /* Admonition color shades */
+  --md-admonition-fg-color:            var(--md-default-fg-color);
+  --md-admonition-bg-color:            var(--md-default-bg-color);
+
+  /* Footer color shades */
+  --md-footer-fg-color:                hsla(#{hex2hsl(var(--c-grey-70))}, 1);
+  --md-footer-fg-color--light:         hsla(#{hex2hsl(var(--c-grey-70))}, 0.7);
+  --md-footer-fg-color--lighter:       hsla(#{hex2hsl(var(--c-grey-70))}, 0.3);
+  --md-footer-bg-color:                hsla(#{hex2hsl(var(--c-white))}, 0.5);
+  --md-footer-bg-color--dark:          hsla(0, 0%, 100%, 0.32);
+
+  /* Shadow depth 1 */
+  --md-shadow-z1:
+    0 #{px2rem(4px)} #{px2rem(10px)} hsla(0, 0%, 0%, 0.05),
+    0 0              #{px2rem(1px)}  hsla(0, 0%, 0%, 0.1);
+
+  /* Shadow depth 2 */
+  --md-shadow-z2:
+    0 #{px2rem(4px)} #{px2rem(10px)} hsla(0, 0%, 0%, 0.1),
+    0 0              #{px2rem(1px)}  hsla(0, 0%, 0%, 0.25);
+
+  /* Shadow depth 3 */
+  --md-shadow-z3:
+    0 #{px2rem(4px)} #{px2rem(10px)} hsla(0, 0%, 0%, 0.2),
+    0 0
+}
+
+
+/* -------------- HEADER MODIFICATION -------------- */
+
+/* Increase logo size */
+.md-header__button.md-logo {
+    padding-bottom: 0.2rem;
+    padding-right: 0;
+}
+.md-header__button.md-logo img {
+    height: 1.5rem;
+}
+
+/* Header customization */
+.md-header {
+    background-color: var(--md-default-bg-color);
+    z-index: 950;
+}
+
+.md-tabs {
+   background-color: var(--md-default-bg-color);
+   z-index: 950;
+}
+
+.md-schedeus {
+    color: var(--c-blue-60);
+}
+
+/* PAGE MARGINS */
+
+/* More space at the bottom of the page */
+.md-main__inner {
+    margin-bottom: 1.5rem;
+}
+
+
+/* MAIN PAGE TITLE */
+.md-schedeus-div {
+    position: absolute;
+    top: 20vh;
+    left: 30vw;
+    margin-top: auto;
+    margin-left: -5%;
+    width: 50vw;
+    height: 70vh;
+
+}
+.md-schedeus-div__title {
+    display: table;
+    margin-top: 0%;
+    margin-bottom: 0%;
+    margin-left: 0%;
+    width: 100%;
+    height: 70%;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.md-schedeus-div__title span {
+    color: var(--c-blue-100);
+    letter-spacing: 10%;
+    font-size: 0vw;
+    display: table-cell;
+    vertical-align: middle;
+}
+
+.md-schedeus-div__subtitle {
+    display: table;
+    margin-top: 0%;
+    margin-left: 0%;
+    width: 100%;
+    height: 10%;
+    text-align: center;
+}
+
+.md-schedeus-div__subtitle span {
+    display: table-cell;
+    vertical-align: top;
+}
+
+.md-schedeus-div__buttons {
+    display: table;
+    border-collapse: separate;
+    border-spacing: 2vw 3vh;
+    margin-top: auto;
+    width: 100%;
+    height: 10%;
+    text-align: center;
+}
+
+.md-schedeus-div__buttons__left {
+    display: table-cell;
+    text-align: right;
+}
+
+.md-schedeus-div__buttons__left a {
+    font-size: 2vh;
+    text-align: center;
+}
+
+.md-schedeus-div__buttons__right {
+    display: table-cell;
+    text-align: left;
+}
+
+.md-schedeus-div__buttons__right a {
+    font-size: 2vh;
+    text-align: center;
+}
+
+/* ACTIVE LINKS */
+.md-tabs__link--active {
+    text-decoration: underline var(--c-blue-100) 3px;
+    color:
+}
+
+.md-nav__link--active {
+    color: var(--c-blue-100)!important;
+}
+
+.md-nav__link--index {
+    color: var(--c-grey-70)!important;
+}
+
+/* JUPYTER */
+/* copy icon  */
+.zeroclipboard-container {
+    z-index: 900 !important;
+}
+/* Download button*/
+.jp-download-button-icon {
+    display: table-cell;
+    text-align: center;
+}
+
+.jp-download-button-text {
+    display: table-cell;
+    text-align: left;
+    vertical-align: middle;
+    font-size: 1.8vh;
+
+}
+.jp-download-button-div {
+    display: table;
+    border-collapse: separate;
+    border-spacing: 1vw 0vh;
+    margin-top: 0px;
+    width: auto;
+    height: auto;
+    float: right;
+}
+
+/* DOCSTRINGS */
+/* self parameter */
+.highlight :is(.no,.nb,.bp) {
+    color: var(--c-yellow-60);
+   }
+

@@ -1,0 +1,60 @@
+# syntax=docker/dockerfile:1.7-labs
+
+# ---------------------------------------------------------
+# Stage 1: Builder
+# ---------------------------------------------------------
+FROM python:3.11-slim AS builder
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    UV_SYSTEM_PYTHON=1 \
+    UV_PROJECT_ENVIRONMENT="/usr/local" \
+    PATH="/root/.local/bin:/usr/local/bin:${PATH}"
+
+# Dependencias del sistema
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        curl build-essential python3-venv ca-certificates \
+    && update-ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Instalar uv
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+
+WORKDIR /app
+
+# Copiar solo metadata para maximizar la caché
+COPY pyproject.toml uv.lock* ./
+COPY README.md ./
+COPY src/ ./src/
+
+# Instalar dependencias (con caché de BuildKit)
+#RUN --mount=type=cache,target=/root/.cache/pip \
+#    --mount=type=cache,target=/root/.cache/uv \
+#    uv sync --frozen --no-dev
+RUN uv venv .venv && uv sync
+#RUN uv sync --frozen --no-dev
+
+RUN echo "Entrypoint..."
+COPY entrypoint.sh /app/entrypoint.sh
+RUN chmod +x /app/entrypoint.sh
+
+
+# ---------------------------------------------------------
+# Stage 2: Runtime environment
+# ---------------------------------------------------------
+FROM python:3.11-slim
+
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+COPY --from=builder /usr/local /usr/local
+COPY --from=builder /app/src ./src
+COPY --from=builder /app/entrypoint.sh ./entrypoint.sh
+
+VOLUME ["/data/"]
+
+ENTRYPOINT ["./entrypoint.sh"]
+
+#CMD ["python", "-m", "src.cobas.routing.main"]

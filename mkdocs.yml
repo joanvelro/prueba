@@ -1,0 +1,115 @@
+site_name: Opthimus Routing Solver
+
+repo_url: https://dev.azure.com/HybridIntelligence/OptHImus/_git/HIRoutingSolver
+repo_name: Azure DevOps
+
+use_directory_urls: true
+
+nav:
+  - User guide:
+      - user_guide/index.md
+      - Overview: user_guide/overview.md
+      - Installation: user_guide/installation.md
+      - Quickstart: user_guide/quickstart.md
+  - Documentation:
+      - documentation/index.md
+      - Functional:
+        - Data: documentation/functional/data.md
+        - Mathematical problem: documentation/functional/mathematical_model.md
+      - Peer review:
+          - ExecutiveReport: documentation/peer_review/ExecutiveReport.ipynb
+
+  - API Reference:
+      - api_reference/index.md
+      - ModelDataFactory: api_reference/model_data_factory.md
+      - Engine: api_reference/engine.md
+      - ModelData: api_reference/model_data.md
+      - Utils: api_reference/utils.md
+  - Developers:
+      - developers/index.md
+      - Configuration: developers/configuration.md
+      - Contributors: developers/contributors.md
+
+watch:
+  - src
+
+plugins:
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            show_source: false
+            new_path_syntax: false
+            docstring_style: google
+            docstring_options:
+              ignore_init_summary: true
+            merge_init_into_class: true
+            separate_signature: true
+            show_root_heading: true
+            show_root_full_path: false
+            docstring_section_style: table
+            inherited_members: true
+  - mkdocs-jupyter:
+      ignore_h1_titles: true
+      include_source: true
+      execute: false
+      allow_errors: false
+      ignore: ["hooks.py"]
+  - search
+  - markdownextradata
+  - mkdocs-simple-hooks:
+      hooks:
+        on_pre_build: "docs.hooks:generate_peer_review"
+
+theme:
+  name: 'material'
+  custom_dir: docs/opthimus_theme
+  favicon: assets/images/CapgeminiEngineering_82mm.png
+  logo: assets/images/CapgeminiEngineering_82mm.png
+  palette:
+    - scheme: 'schedeus-light'
+  language: en
+  font:
+    text: Roboto
+    code: Roboto Mono
+  features:
+    - navigation.indexes
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+  highlightjs: true
+
+extra_css:
+- opthimus_theme/assets/stylesheets/schedeus.css
+- opthimus_theme/assets/stylesheets/mkdocstrings.css
+
+extra_javascript:
+  - opthimus_theme/assets/javascripts/font-size.js
+  - opthimus_theme/assets/javascripts/mathjax.js
+  - https://polyfill.io/v3/polyfill.min.js?features=es6
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - codehilite
+  - pymdownx.inlinehilite
+  - pymdownx.details
+  - pymdownx.tabbed
+  - pymdownx.highlight:
+      use_pygments: true
+      linenums: true
+  - pymdownx.superfences
+  - pymdownx.magiclink
+  - pymdownx.emoji:
+      emoji_index: !!python/name:materialx.emoji.twemoji
+      emoji_generator: !!python/name:materialx.emoji.to_svg
+  - pymdownx.arithmatex:
+      generic: true

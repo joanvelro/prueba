@@ -1,0 +1,67 @@
+# ---------------------------------------------------------
+# Stage 1: Build environment
+# ---------------------------------------------------------
+FROM python:3.11-slim AS builder
+
+ENV POETRY_VERSION=1.8.3 \
+    POETRY_HOME="/opt/poetry" \
+    POETRY_VIRTUALENVS_CREATE=false \
+    PYTHONUNBUFFERED=1 \
+    PATH="/opt/poetry/bin:$PATH"
+
+ENV PYTHONPATH=/app/src
+
+# Dependencias necesarias para instalar poetry y compilar
+RUN echo "Install dependencies..."
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl build-essential python3-venv \
+    && rm -rf /var/lib/apt/lists/*
+
+
+# Instalar Poetry (forma más fiable en Docker)
+RUN echo "Install Poetry..."
+RUN pip install --no-cache-dir poetry
+
+WORKDIR /app
+
+# Mejor cache de build
+COPY pyproject.toml poetry.lock* ./
+COPY README.md .
+COPY src/ ./src/
+
+# o, como alternativa mínima:
+RUN echo "Test readme..."
+RUN test -f README.md || echo "# Cobas Routing" > README.md
+
+# Configurar Poetry
+RUN echo "Config poetry..."
+RUN poetry config virtualenvs.create false
+
+
+# Instalar dependencias
+RUN echo "Installing project..."
+RUN poetry install --no-interaction --no-ansi --no-root
+
+RUN echo "Entrypoint..."
+COPY entrypoint.sh /app/entrypoint.sh
+RUN chmod +x /app/entrypoint.sh
+
+
+# ---------------------------------------------------------
+# Stage 2: Runtime environment
+# ---------------------------------------------------------
+FROM python:3.11-slim
+
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+COPY --from=builder /usr/local /usr/local
+COPY --from=builder /app/src ./src
+COPY --from=builder /app/entrypoint.sh ./entrypoint.sh
+
+VOLUME ["/data/"]
+
+ENTRYPOINT ["./entrypoint.sh"]
+
+#CMD ["python", "-m", "src.cobas.routing.main"]
